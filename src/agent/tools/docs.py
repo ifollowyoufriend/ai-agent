@@ -30,35 +30,3 @@ def append_log(message: str) -> None:
         f.write(f"\n- [{timestamp}] {message}")
 
     print(f"[green]Added maintenance log:[/green] {message}")
-    def update_section(section: str, content: str) -> None:
-    """Replace the contents of a Markdown section."""
-
-    if not DOCS_FILE.exists():
-        print("[bold red]Documentation file not found.[/bold red]")
-        return
-
-    text = DOCS_FILE.read_text(encoding="utf-8")
-
-    heading = f"## {section}"
-
-    if heading not in text:
-        print(f"[bold red]Section '{section}' not found.[/bold red]")
-        return
-
-    before, after = text.split(heading, 1)
-
-    lines = after.splitlines()
-
-    new_after = [heading, "", content]
-
-    for line in lines[1:]:
-        if line.startswith("## "):
-            new_after.append("")
-            new_after.extend(lines[lines.index(line):])
-            break
-
-    new_text = before + "\n".join(new_after)
-
-    DOCS_FILE.write_text(new_text, encoding="utf-8")
-
-    print(f"[green]Updated section:[/green] {section}")

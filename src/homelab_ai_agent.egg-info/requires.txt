@@ -2,3 +2,6 @@ typer
 rich
 python-dotenv
 markdown
+
+[dev]
+pytest>=8.0

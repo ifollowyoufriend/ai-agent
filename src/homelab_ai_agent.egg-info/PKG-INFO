@@ -8,3 +8,5 @@ Requires-Dist: typer
 Requires-Dist: rich
 Requires-Dist: python-dotenv
 Requires-Dist: markdown
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"

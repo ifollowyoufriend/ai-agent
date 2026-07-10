@@ -1,12 +1,12 @@
 import typer
 from rich import print
 
+from agent.planner.planner import Planner
 from agent.tools.docs import (
     append_log,
     read_docs,
     update_section,
 )
-from agent.tools.inventory import collect_inventory
 from agent.tools.ssh import run_command, test_connection
 
 app = typer.Typer(help="Homelab AI Agent")
@@ -57,7 +57,8 @@ def uptime():
 def inventory():
     """Collect server inventory."""
 
-    inv = collect_inventory()
+    planner = Planner()
+    inv = planner.execute("inventory")
 
     print("[bold green]System[/bold green]")
     print("-----------------------")

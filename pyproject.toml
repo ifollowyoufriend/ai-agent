@@ -14,6 +14,7 @@ dependencies = [
     "rich",
     "python-dotenv",
     "markdown",
+    "paramiko",
 ]
 
 [project.optional-dependencies]

@@ -1,10 +1,13 @@
 import typer
+from rich import print
 
 from agent.tools.docs import (
     append_log,
     read_docs,
     update_section,
 )
+from agent.tools.inventory import collect_inventory
+from agent.tools.ssh import run_command, test_connection
 
 app = typer.Typer(help="Homelab AI Agent")
 
@@ -33,5 +36,43 @@ Pi-hole""",
     )
 
 
-if __name__ == "__main__":
-    app()
+@app.command()
+def ssh_test():
+    """Test the SSH connection."""
+
+    hostname = test_connection()
+
+    print("[green]Connected successfully![/green]")
+    print(f"Hostname: {hostname}")
+
+
+@app.command()
+def uptime():
+    """Show server uptime."""
+
+    print(run_command("uptime"))
+
+
+@app.command()
+def inventory():
+    """Collect server inventory."""
+
+    inv = collect_inventory()
+
+    print("[bold green]System[/bold green]")
+    print("-----------------------")
+    print(f"[bold cyan]Hostname:[/bold cyan] {inv.system.hostname}")
+    print(f"[bold cyan]OS:[/bold cyan] {inv.system.os_name}")
+    print(f"[bold cyan]Kernel:[/bold cyan] {inv.system.kernel}")
+    print(f"[bold cyan]Uptime:[/bold cyan] {inv.system.uptime}")
+
+    print()
+    print("[bold green]Hardware[/bold green]")
+    print("-----------------------")
+    print(f"[bold cyan]CPU:[/bold cyan] {inv.system.cpu_model}")
+    print(f"[bold cyan]Memory:[/bold cyan] {inv.system.total_memory}")
+
+    print()
+    print("[bold green]Storage[/bold green]")
+    print("-----------------------")
+    print(f"[bold cyan]/:[/bold cyan] {inv.system.disk_usage}")

@@ -16,4 +16,5 @@ src/homelab_ai_agent.egg-info/SOURCES.txt
 src/homelab_ai_agent.egg-info/dependency_links.txt
 src/homelab_ai_agent.egg-info/requires.txt
 src/homelab_ai_agent.egg-info/top_level.txt
+tests/test_docs_tool.py
 tests/test_markdown_editor.py

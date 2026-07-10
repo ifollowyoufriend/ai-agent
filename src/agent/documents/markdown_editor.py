@@ -38,6 +38,7 @@ class MarkdownEditor:
 
     def replace_section(
         self,
+        *,
         text: str,
         heading: str,
         content: str,

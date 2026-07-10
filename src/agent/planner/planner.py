@@ -14,4 +14,13 @@ class Planner:
         if task == "read_docs":
             return read_docs()
 
+        if task == "update_docs":
+            inventory = collect_inventory()
+            docs = read_docs()
+
+            return {
+                "inventory": inventory,
+                "docs": docs,
+            }
+
         raise ValueError(f"Unknown task: {task}")

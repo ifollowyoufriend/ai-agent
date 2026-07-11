@@ -1,8 +1,25 @@
 from time import perf_counter
 
-from ollama import Client
+try:
+    from ollama import Client
+except ModuleNotFoundError:  # pragma: no cover - exercised only without optional dep
+    Client = None
 
-client = Client(host="http://10.0.0.217:11434")
+
+class MissingOllamaClient:
+    """Raises a helpful error when the Ollama package is unavailable."""
+
+    def chat(self, *args, **kwargs):
+        raise ModuleNotFoundError(
+            "Install the 'ollama' package to use the LLM client."
+        )
+
+
+client = (
+    Client(host="http://10.0.0.217:11434")
+    if Client is not None
+    else MissingOllamaClient()
+)
 
 
 def ask_model(prompt: str) -> str:

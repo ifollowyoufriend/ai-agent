@@ -1,6 +1,5 @@
 import os
-
-import paramiko
+import socket
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -44,3 +43,8 @@ def test_connection() -> str:
     """Connect to the SSH server and return its hostname."""
 
     return run_command("hostname")
+
+
+def get_hostname() -> str:
+    """Return the current hostname using Python's socket module."""
+    return socket.gethostname()

@@ -87,12 +87,7 @@ def implement(task: str):
     planner = Planner()
     workspace = Workspace()
 
-    proposal = planner.execute(
-        task=task,
-        files=[
-            "src/agent/tools/inventory.py",
-        ],
-    )
+    proposal = planner.implement(task)
 
     print("\n[bold green]AI Proposal[/bold green]\n")
     print(proposal.diff)

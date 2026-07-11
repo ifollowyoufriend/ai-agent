@@ -3,7 +3,10 @@ from agent.planner.registry import TASKS
 from agent.tools.code import read_file
 from agent.tools.docs import read_docs
 from agent.tools.inventory import collect_inventory
-from agent.tools.search import find_files
+from agent.tools.search import (
+    find_files,
+    find_relevant_files,
+)
 
 
 class Planner:
@@ -15,9 +18,8 @@ class Planner:
     def execute(
         self,
         task: str,
-        files: list[str] | None = None,
     ):
-        """Execute a task."""
+        """Execute a built-in task."""
 
         if task == "update_docs":
             inventory = collect_inventory()
@@ -39,13 +41,28 @@ class Planner:
                 },
             }
 
-        if files is not None:
-            return self.engine.propose(
-                task=task,
-                files=files,
-            )
-
         if task in TASKS:
             return TASKS[task]()
 
         raise ValueError(f"Unknown task: {task}")
+
+    def implement(
+        self,
+        task: str,
+    ):
+        """Generate an implementation proposal."""
+
+        files = self._resolve_files(task)
+
+        return self.engine.propose(
+            task=task,
+            files=files,
+        )
+
+    def _resolve_files(
+        self,
+        task: str,
+    ) -> list[str]:
+        """Resolve the files needed for a task."""
+
+        return find_relevant_files(task)

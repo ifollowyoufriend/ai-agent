@@ -33,3 +33,8 @@ def collect_inventory() -> Inventory:
             disk_usage=disk_usage,
         )
     )
+
+
+def get_hostname() -> str:
+    """Return the server hostname."""
+    return run_command("hostname")

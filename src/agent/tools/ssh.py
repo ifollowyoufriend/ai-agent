@@ -1,6 +1,7 @@
 import os
 import socket
 from dotenv import load_dotenv
+import paramiko
 
 load_dotenv()
 

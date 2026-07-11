@@ -4,7 +4,7 @@ install:
 	pip install -e ".[dev]"
 
 test:
-	pytest
+	PYTHONPATH=src pytest tests
 
 compile:
 	python -m compileall src
@@ -12,4 +12,4 @@ compile:
 check: compile test
 
 run:
-	python -m agent.main --help
+	PYTHONPATH=src python -m agent.main --help

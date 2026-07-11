@@ -1,3 +1,4 @@
+import socket
 import unittest
 from agent.tools.ssh import get_hostname
 

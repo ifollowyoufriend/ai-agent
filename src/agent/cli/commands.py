@@ -8,6 +8,7 @@ from agent.tools.docs import (
     update_section,
 )
 from agent.tools.ssh import run_command, test_connection
+from agent.workspace.workspace import Workspace
 
 app = typer.Typer(help="Homelab AI Agent")
 
@@ -77,3 +78,38 @@ def inventory():
     print("[bold green]Storage[/bold green]")
     print("-----------------------")
     print(f"[bold cyan]/:[/bold cyan] {inv.system.disk_usage}")
+
+
+@app.command()
+def implement(task: str):
+    """Generate an implementation proposal."""
+
+    planner = Planner()
+    workspace = Workspace()
+
+    proposal = planner.execute(
+        task=task,
+        files=[
+            "src/agent/tools/inventory.py",
+        ],
+    )
+
+    print("\n[bold green]AI Proposal[/bold green]\n")
+    print(proposal.diff)
+
+    apply_changes = typer.confirm("\nApply changes?", default=False)
+
+    if not apply_changes:
+        print("[yellow]Cancelled.[/yellow]")
+        raise typer.Exit()
+
+    passed, output = workspace.apply_proposal(proposal)
+
+    print("\n[bold]Test Output[/bold]")
+    print(output)
+
+    if passed:
+        print("[bold green]✓ Tests passed. Changes kept.[/bold green]")
+    else:
+        print("[bold red]✗ Tests failed.[/bold red]")
+        print("[bold yellow]Backup restored automatically.[/bold yellow]")

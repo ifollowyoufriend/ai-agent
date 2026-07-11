@@ -21,6 +21,13 @@ dependencies = [
 dev = [
     "pytest>=8.0",
 ]
+llm = [
+    "ollama>=0.6.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
